@@ -1,0 +1,1919 @@
+{
+  "meta": {
+    "description": "136 verified adversarial & edge-case requests against catalog.json",
+    "total_requests": 136,
+    "statuses_breakdown": {
+      "exact": 77,
+      "analog": 9,
+      "no_match": 50
+    }
+  },
+  "requests": [
+    {
+      "request_id": "E01",
+      "text": "паст. 3,2% молока 8 л надо",
+      "test_focus": "word_order_and_pack_pricing"
+    },
+    {
+      "request_id": "E02",
+      "text": "ультрапастериз. молока 3.2 10л плз",
+      "test_focus": "abbreviation_and_merged_unit"
+    },
+    {
+      "request_id": "E03",
+      "text": "напиток овсяный 4 л",
+      "test_focus": "direct_request_oat_drink"
+    },
+    {
+      "request_id": "E04",
+      "text": "полтора кило масла сливочного 82,5%",
+      "test_focus": "phrase_quantity_and_pack_opt"
+    },
+    {
+      "request_id": "E05",
+      "text": "масла сливочного 72.5% 21 кг дай",
+      "test_focus": "stock_overflow_exact_boundary"
+    },
+    {
+      "request_id": "E06",
+      "text": "масло сливочное 82.5 6 кг, если вдруг нет то спред возьмем",
+      "test_focus": "conditional_substitution_not_needed"
+    },
+    {
+      "request_id": "E07",
+      "text": "масло сливочное 82.5 14 кг, если не хватит — можно спред",
+      "test_focus": "conditional_substitution_triggered"
+    },
+    {
+      "request_id": "E08",
+      "text": "в/с пшен муки 71 кг напечь",
+      "test_focus": "pack_opt_over_stock_limit"
+    },
+    {
+      "request_id": "E09",
+      "text": "ржаной муки 80 кг",
+      "test_focus": "stock_overflow_rye"
+    },
+    {
+      "request_id": "E10",
+      "text": "муки пшеничной 1-го сорта 33 кг",
+      "test_focus": "ordinal_grade_variant"
+    },
+    {
+      "request_id": "E11",
+      "text": "с1 яиц куриных 120 штук",
+      "test_focus": "word_order_and_tray_vs_box"
+    },
+    {
+      "request_id": "E12",
+      "text": "яиц куриных c0 405 шт",
+      "test_focus": "stock_overflow_c0"
+    },
+    {
+      "request_id": "E13",
+      "text": "перепелиных яиц 100 шт",
+      "test_focus": "inflected_species_form"
+    },
+    {
+      "request_id": "E14",
+      "text": "сливовидных помидоров свежих 12 кг",
+      "test_focus": "synonym_and_pack_pricing"
+    },
+    {
+      "request_id": "E15",
+      "text": "томатов черри свежих 10,25 кг",
+      "test_focus": "stock_overflow_cherry"
+    },
+    {
+      "request_id": "E16",
+      "text": "томатов резаных консервированных 38 кг",
+      "test_focus": "stock_overflow_canned"
+    },
+    {
+      "request_id": "E17",
+      "text": "круглых томатов свежих 50 кг",
+      "test_focus": "exact_full_stock_round_tomatoes"
+    },
+    {
+      "request_id": "E18",
+      "text": "охл кур грудки 19 кг, только филе грудки!",
+      "test_focus": "strict_cut_constraint_and_stock"
+    },
+    {
+      "request_id": "E19",
+      "text": "филе куриной грудки охл 37 кг, заморозку допускаю",
+      "test_focus": "chilled_stock_shortage_triggers_frozen"
+    },
+    {
+      "request_id": "E20",
+      "text": "филе бедра куриного охл 25 кг",
+      "test_focus": "thigh_stock_overflow"
+    },
+    {
+      "request_id": "E21",
+      "text": "филе индейки охл 21 кг",
+      "test_focus": "turkey_stock_overflow"
+    },
+    {
+      "request_id": "E22",
+      "text": "сливок питьевых 33% 2,5 л",
+      "test_focus": "decimal_comma_and_half_liter_packs"
+    },
+    {
+      "request_id": "E23",
+      "text": "сливок молочных 20% 31 л",
+      "test_focus": "stock_overflow_cream_20"
+    },
+    {
+      "request_id": "E24",
+      "text": "сливок растительных для взбивания 20 л",
+      "test_focus": "direct_request_for_plant_cream"
+    },
+    {
+      "request_id": "E25",
+      "text": "моцареллы в рассоле 3750 гр",
+      "test_focus": "grams_to_kg_exact_max_stock"
+    },
+    {
+      "request_id": "E26",
+      "text": "моцарелла для пиццы 17 кг",
+      "test_focus": "stock_overflow_mozzarella"
+    },
+    {
+      "request_id": "E27",
+      "text": "сыр сулугуни 15 кг",
+      "test_focus": "exact_max_stock_suluguni"
+    },
+    {
+      "request_id": "E28",
+      "text": "подсолнечного нераф масла 51 л",
+      "test_focus": "stock_overflow_unrefined_oil"
+    },
+    {
+      "request_id": "E29",
+      "text": "оливкового масла 20 л",
+      "test_focus": "exact_full_stock_olive_oil"
+    },
+    {
+      "request_id": "E30",
+      "text": "пропаренного риса 50 кг",
+      "test_focus": "exact_max_stock_parboiled_rice"
+    },
+    {
+      "request_id": "N001",
+      "text": "молока пастериз 3,2 17л на завтра",
+      "test_focus": "abbreviation_and_merged_unit"
+    },
+    {
+      "request_id": "N002",
+      "text": "молоко 3.2 паст 30л ровно",
+      "test_focus": "exact_max_stock_p012_30l"
+    },
+    {
+      "request_id": "N003",
+      "text": "молоко 3.2 паст 31л плз",
+      "test_focus": "plus1_over_max_single_offer_30l"
+    },
+    {
+      "request_id": "N004",
+      "text": "увт молока 3,2 40 литров",
+      "test_focus": "uht_exact_stock"
+    },
+    {
+      "request_id": "N005",
+      "text": "ультрапаст молоко 3.2% 41 л",
+      "test_focus": "uht_plus1_over_stock"
+    },
+    {
+      "request_id": "N006",
+      "text": "2,5% пастеризованное коровье молко 1500 мл",
+      "test_focus": "ml_to_l_and_typo"
+    },
+    {
+      "request_id": "N007",
+      "text": "молоко 2.5 паст 31 л",
+      "test_focus": "milk_25_over_stock"
+    },
+    {
+      "request_id": "N008",
+      "text": "молоко коровье 3.2 паст 35 л, если нет — ультрапастеризованное",
+      "test_focus": "analog_uht_when_past_short"
+    },
+    {
+      "request_id": "N009",
+      "text": "молоко коровье 3.2 паст 28 л, если нет — овсяный напиток",
+      "test_focus": "exact_covers_28l_analog_not_used"
+    },
+    {
+      "request_id": "N010",
+      "text": "безлактозное молоко 3,2% 5 л",
+      "test_focus": "missing_attribute_lactose_free"
+    },
+    {
+      "request_id": "N011",
+      "text": "масло сливочное 82.5% 7,2 кг",
+      "test_focus": "pack_opt_7_2kg"
+    },
+    {
+      "request_id": "N012",
+      "text": "масло слив 82,5 7.3 кг надо",
+      "test_focus": "fractional_over_40x018"
+    },
+    {
+      "request_id": "N013",
+      "text": "масла сливочного 82,5% 12 кг",
+      "test_focus": "exact_12x1kg_max_p022"
+    },
+    {
+      "request_id": "N014",
+      "text": "масло сливочное 82.5% 13 кг",
+      "test_focus": "over_max_single_offer_butter_825"
+    },
+    {
+      "request_id": "N015",
+      "text": "полкило масла сливочного 72,5% возьмем",
+      "test_focus": "polkilo_butter_725"
+    },
+    {
+      "request_id": "N016",
+      "text": "масло сливочное 72.5 20 кг",
+      "test_focus": "exact_max_stock_725"
+    },
+    {
+      "request_id": "N017",
+      "text": "спред растительно-сливочный 20 кг",
+      "test_focus": "direct_spread_exact_stock"
+    },
+    {
+      "request_id": "N018",
+      "text": "спред 21 кг",
+      "test_focus": "spread_over_stock"
+    },
+    {
+      "request_id": "N019",
+      "text": "масло сливочное 82,5 1 кг, но без спреда!",
+      "test_focus": "negation_no_spread"
+    },
+    {
+      "request_id": "N020",
+      "text": "масло сливочное 80% 2 кг",
+      "test_focus": "nonexistent_fat_80"
+    },
+    {
+      "request_id": "N021",
+      "text": "муки пшеничной в/с 70 кг",
+      "test_focus": "exact_7x10kg_vs_3x25kg"
+    },
+    {
+      "request_id": "N022",
+      "text": "пшеничной муки высшего сорта 100 кг",
+      "test_focus": "exact_4x25kg_max_stock"
+    },
+    {
+      "request_id": "N023",
+      "text": "мука пшеничная в/с 101 кг",
+      "test_focus": "over_all_flour_top_stock"
+    },
+    {
+      "request_id": "N024",
+      "text": "мука пшеничная 1 сорт 99,5 кг",
+      "test_focus": "exact_20x5kg_100kg"
+    },
+    {
+      "request_id": "N025",
+      "text": "муки пшеничной первого сорта 100,1 кг",
+      "test_focus": "just_over_100kg_first_grade"
+    },
+    {
+      "request_id": "N026",
+      "text": "ржаная мука 75 кг",
+      "test_focus": "exact_max_rye_flour"
+    },
+    {
+      "request_id": "N027",
+      "text": "мука ржаная 76 кг",
+      "test_focus": "over_max_rye_flour"
+    },
+    {
+      "request_id": "N028",
+      "text": "мука цельнозерновая 10 кг",
+      "test_focus": "missing_wholegrain_flour"
+    },
+    {
+      "request_id": "N029",
+      "text": "пшеничной в/с муки 500 гр",
+      "test_focus": "small_grams_flour"
+    },
+    {
+      "request_id": "N030",
+      "text": "муки пшен в/с 26 кг",
+      "test_focus": "pack_comparison_26kg"
+    },
+    {
+      "request_id": "N031",
+      "text": "яйцо куриное с1 300 шт",
+      "test_focus": "exact_300_pcs_opt"
+    },
+    {
+      "request_id": "N032",
+      "text": "яиц куриных с1 360 штук",
+      "test_focus": "exact_360_pcs_opt"
+    },
+    {
+      "request_id": "N033",
+      "text": "яйцо куриное с1 400 шт",
+      "test_focus": "exact_400_pcs_max_p041"
+    },
+    {
+      "request_id": "N034",
+      "text": "яиц куриных c1 401 шт",
+      "test_focus": "over_all_c1_stock"
+    },
+    {
+      "request_id": "N035",
+      "text": "яйцо куриное с0 15 шт",
+      "test_focus": "c0_ceil_to_20"
+    },
+    {
+      "request_id": "N036",
+      "text": "перепелиные яйца 600 шт",
+      "test_focus": "exact_max_quail_eggs"
+    },
+    {
+      "request_id": "N037",
+      "text": "яйца перепелиные 601 шт",
+      "test_focus": "over_max_quail_eggs"
+    },
+    {
+      "request_id": "N038",
+      "text": "яйцо куриное с2 20 шт",
+      "test_focus": "missing_c2_eggs"
+    },
+    {
+      "request_id": "N039",
+      "text": "десяток куриных яиц с1",
+      "test_focus": "phrase_quantity_desyatok"
+    },
+    {
+      "request_id": "N040",
+      "text": "яиц кур c1 91 шт",
+      "test_focus": "just_over_90_box"
+    },
+    {
+      "request_id": "N041",
+      "text": "томаты сливка свежие 20 кг",
+      "test_focus": "exact_20kg_plum_tomatoes"
+    },
+    {
+      "request_id": "N042",
+      "text": "помидоры сливка свежие 30 кг",
+      "test_focus": "exact_max_single_offer_30kg_plum"
+    },
+    {
+      "request_id": "N043",
+      "text": "томатов сливка свежих 31 кг",
+      "test_focus": "over_max_single_offer_30kg_plum"
+    },
+    {
+      "request_id": "N044",
+      "text": "томаты сливка свежие 32 кг, если не хватит можно круглые",
+      "test_focus": "analog_round_tomatoes_32kg"
+    },
+    {
+      "request_id": "N045",
+      "text": "помидоры круглые свежие 51 кг",
+      "test_focus": "over_max_round_tomatoes"
+    },
+    {
+      "request_id": "N046",
+      "text": "черри томаты свежие 10 кг",
+      "test_focus": "exact_max_cherry_10kg"
+    },
+    {
+      "request_id": "N047",
+      "text": "черри помидоры свежие 500 гр",
+      "test_focus": "cherry_500g_to_2packs"
+    },
+    {
+      "request_id": "N048",
+      "text": "томаты резаные конс. 37,5 кг",
+      "test_focus": "exact_max_canned_37_5kg"
+    },
+    {
+      "request_id": "N049",
+      "text": "томаты целые консервированные 5 кг",
+      "test_focus": "whole_canned_not_in_catalog"
+    },
+    {
+      "request_id": "N050",
+      "text": "свежих томатов сливка 6 кг",
+      "test_focus": "word_order_6kg_plum"
+    },
+    {
+      "request_id": "N051",
+      "text": "филе грудки куриное охл 20 кг",
+      "test_focus": "exact_max_single_offer_20kg_chilled_breast"
+    },
+    {
+      "request_id": "N052",
+      "text": "филе куриной грудки охл 21 кг",
+      "test_focus": "just_over_20kg_single_offer_no_sub"
+    },
+    {
+      "request_id": "N053",
+      "text": "грудка куриная филе заморож 50 кг",
+      "test_focus": "exact_max_50kg_frozen_breast"
+    },
+    {
+      "request_id": "N054",
+      "text": "филе грудки куриное заморож. 51 кг",
+      "test_focus": "over_max_50kg_frozen_breast"
+    },
+    {
+      "request_id": "N055",
+      "text": "филе бедра куриное охл 24 кг",
+      "test_focus": "exact_max_24kg_thigh_fillet"
+    },
+    {
+      "request_id": "N056",
+      "text": "филе грудки куриной охл 22 кг, можно бедро",
+      "test_focus": "analog_thigh_22kg_when_breast_short"
+    },
+    {
+      "request_id": "N057",
+      "text": "филе индейки охл 20 кг",
+      "test_focus": "exact_max_20kg_turkey_fillet"
+    },
+    {
+      "request_id": "N058",
+      "text": "крылья куриные охл 10 кг",
+      "test_focus": "missing_chicken_wings"
+    },
+    {
+      "request_id": "N059",
+      "text": "охлажденное филе куриной грудки 2 кг",
+      "test_focus": "exact_1pack_p061"
+    },
+    {
+      "request_id": "N060",
+      "text": "филе грудки кур охл 10 кг",
+      "test_focus": "exact_10kg_pack_opt"
+    },
+    {
+      "request_id": "N061",
+      "text": "сливки молочные 33% 18 л",
+      "test_focus": "exact_max_single_offer_18l_dairy_33"
+    },
+    {
+      "request_id": "N062",
+      "text": "сливки питьевые 33% 19 л",
+      "test_focus": "just_over_18l_single_offer"
+    },
+    {
+      "request_id": "N063",
+      "text": "сливок молочных 33% 1500 мл",
+      "test_focus": "cream_33_1500ml_opt"
+    },
+    {
+      "request_id": "N064",
+      "text": "сливки молочные 20% 30 л",
+      "test_focus": "exact_max_30l_cream_20"
+    },
+    {
+      "request_id": "N065",
+      "text": "сливки растительные для взбивания 21 л",
+      "test_focus": "over_max_20l_plant_cream"
+    },
+    {
+      "request_id": "N066",
+      "text": "сливки молочные 33% 19 л, если не хватит — можно растительные",
+      "test_focus": "analog_plant_cream_19l_on_shortage"
+    },
+    {
+      "request_id": "N067",
+      "text": "сливки молочные 10% 5 л",
+      "test_focus": "missing_10pct_cream"
+    },
+    {
+      "request_id": "N068",
+      "text": "питьевые сливки 33% 6 л",
+      "test_focus": "exact_6l_cream_33"
+    },
+    {
+      "request_id": "N069",
+      "text": "сливки молочные 20% 500 мл",
+      "test_focus": "cream_20_500ml_ceil_1l"
+    },
+    {
+      "request_id": "N070",
+      "text": "растительные сливки 1 л",
+      "test_focus": "exact_1l_plant_cream"
+    },
+    {
+      "request_id": "N071",
+      "text": "моцарелла для пиццы 12 кг",
+      "test_focus": "exact_12kg_mozzarella_pizza"
+    },
+    {
+      "request_id": "N072",
+      "text": "моцарелла пицца блок 16 кг",
+      "test_focus": "exact_16kg_block_p082"
+    },
+    {
+      "request_id": "N073",
+      "text": "моцарелла для пиццы 18 кг",
+      "test_focus": "over_max_16kg_mozzarella_pizza"
+    },
+    {
+      "request_id": "N074",
+      "text": "моцарелла в рассоле 3,75 кг",
+      "test_focus": "exact_max_3_75kg_brine"
+    },
+    {
+      "request_id": "N075",
+      "text": "моцарелла в рассоле 3.8 кг",
+      "test_focus": "just_over_3_75kg_brine"
+    },
+    {
+      "request_id": "N076",
+      "text": "сыр сулугуни 16 кг",
+      "test_focus": "over_max_15kg_suluguni"
+    },
+    {
+      "request_id": "N077",
+      "text": "сырный продукт для пиццы 30 кг",
+      "test_focus": "exact_max_30kg_cheese_product"
+    },
+    {
+      "request_id": "N078",
+      "text": "сырный продукт 31 кг",
+      "test_focus": "over_max_30kg_cheese_product"
+    },
+    {
+      "request_id": "N079",
+      "text": "моцарелла для пиццы 17 кг, если нет можно сырный продукт",
+      "test_focus": "analog_cheese_product_on_shortage"
+    },
+    {
+      "request_id": "N080",
+      "text": "сыр пармезан 3 кг",
+      "test_focus": "missing_parmesan"
+    },
+    {
+      "request_id": "N081",
+      "text": "масло подсолнечное раф 45 л",
+      "test_focus": "exact_max_single_offer_45l_refined_sunflower"
+    },
+    {
+      "request_id": "N082",
+      "text": "подсолнечное рафинированное масло 46 л",
+      "test_focus": "over_max_single_offer_45l_refined"
+    },
+    {
+      "request_id": "N083",
+      "text": "масло подсолн. раф. 15 л",
+      "test_focus": "exact_15l_box_vs_3x5l"
+    },
+    {
+      "request_id": "N084",
+      "text": "нерафинированное подсолнечное масло 50 л",
+      "test_focus": "exact_max_50l_unrefined"
+    },
+    {
+      "request_id": "N085",
+      "text": "подсолнечное масло нераф 5 л",
+      "test_focus": "exact_1pack_unrefined"
+    },
+    {
+      "request_id": "N086",
+      "text": "оливковое масло 21 л",
+      "test_focus": "over_max_20l_olive_oil"
+    },
+    {
+      "request_id": "N087",
+      "text": "оливковое масло 250 мл",
+      "test_focus": "olive_oil_250ml_ceil_1l"
+    },
+    {
+      "request_id": "N088",
+      "text": "кукурузное масло 10 л",
+      "test_focus": "missing_corn_oil"
+    },
+    {
+      "request_id": "N089",
+      "text": "подсолнечное раф масло 48 л, если не хватит — нераф",
+      "test_focus": "analog_unrefined_48l_on_shortage"
+    },
+    {
+      "request_id": "N090",
+      "text": "масло подсолнечное раф 40 л",
+      "test_focus": "exact_40l_refined_opt"
+    },
+    {
+      "request_id": "N091",
+      "text": "рис круглозерный 50 кг",
+      "test_focus": "exact_max_single_offer_50kg_round_rice"
+    },
+    {
+      "request_id": "N092",
+      "text": "круглозерный рис 51 кг",
+      "test_focus": "over_max_single_offer_50kg_round_rice"
+    },
+    {
+      "request_id": "N093",
+      "text": "рис круглозерный 25 кг",
+      "test_focus": "exact_25kg_1x25_vs_5x5"
+    },
+    {
+      "request_id": "N094",
+      "text": "длиннозерный рис 50 кг",
+      "test_focus": "exact_max_50kg_long_rice"
+    },
+    {
+      "request_id": "N095",
+      "text": "рис длиннозерный 50,5 кг",
+      "test_focus": "just_over_50kg_long_rice"
+    },
+    {
+      "request_id": "N096",
+      "text": "пропаренный рис 50 кг",
+      "test_focus": "exact_max_50kg_parboiled_rice"
+    },
+    {
+      "request_id": "N097",
+      "text": "рис пропаренный 51 кг",
+      "test_focus": "over_max_50kg_parboiled_rice"
+    },
+    {
+      "request_id": "N098",
+      "text": "рис басмати 10 кг",
+      "test_focus": "missing_basmati_rice"
+    },
+    {
+      "request_id": "N099",
+      "text": "круглозерного риса 500 гр",
+      "test_focus": "rice_500g_ceil_1kg"
+    },
+    {
+      "request_id": "N100",
+      "text": "пропаренного риса 52 кг, если нет — длиннозерный",
+      "test_focus": "analog_long_rice_also_short_no_match"
+    },
+    {
+      "request_id": "N101",
+      "text": "молоко пастеризованное 3,2% 5 кг",
+      "test_focus": "incompatible_unit_kg_for_milk"
+    },
+    {
+      "request_id": "N102",
+      "text": "яйцо куриное С1 2 кг",
+      "test_focus": "incompatible_unit_kg_for_eggs"
+    },
+    {
+      "request_id": "N103",
+      "text": "масло сливочное 82,5% 2 л",
+      "test_focus": "incompatible_unit_l_for_butter"
+    },
+    {
+      "request_id": "N104",
+      "text": "филе грудки куриное охл 25 кг, можно замороженное, но строго грудку",
+      "test_focus": "compound_substitution_constraint"
+    },
+    {
+      "request_id": "N105",
+      "text": "молоко пастеризованное 3,2% 35 л, можно 2,5%, но только пастеризованное",
+      "test_focus": "compound_sub_analog_also_short"
+    },
+    {
+      "request_id": "N106",
+      "text": "молоко пастеризованное 3,2% 25 л, можно 2,5% если не хватит",
+      "test_focus": "exact_p012_covers_25l_no_sub_needed"
+    }
+  ],
+  "expected_answers": [
+    {
+      "request_id": "E01",
+      "status": "exact",
+      "offer_id": "P011",
+      "packs": 8,
+      "quantity": 8,
+      "unit": "l",
+      "total_rub": 760
+    },
+    {
+      "request_id": "E02",
+      "status": "exact",
+      "offer_id": "P013",
+      "packs": 10,
+      "quantity": 10,
+      "unit": "l",
+      "total_rub": 910
+    },
+    {
+      "request_id": "E03",
+      "status": "exact",
+      "offer_id": "P015",
+      "packs": 4,
+      "quantity": 4,
+      "unit": "l",
+      "total_rub": 500
+    },
+    {
+      "request_id": "E04",
+      "status": "exact",
+      "offer_id": "P023",
+      "packs": 3,
+      "quantity": 1.5,
+      "unit": "kg",
+      "total_rub": 1440
+    },
+    {
+      "request_id": "E05",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E06",
+      "status": "exact",
+      "offer_id": "P022",
+      "packs": 6,
+      "quantity": 6,
+      "unit": "kg",
+      "total_rub": 5520
+    },
+    {
+      "request_id": "E07",
+      "status": "analog",
+      "offer_id": "P025",
+      "packs": 14,
+      "quantity": 14,
+      "unit": "kg",
+      "total_rub": 5600
+    },
+    {
+      "request_id": "E08",
+      "status": "exact",
+      "offer_id": "P033",
+      "packs": 3,
+      "quantity": 75,
+      "unit": "kg",
+      "total_rub": 4050
+    },
+    {
+      "request_id": "E09",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E10",
+      "status": "exact",
+      "offer_id": "P034",
+      "packs": 7,
+      "quantity": 35,
+      "unit": "kg",
+      "total_rub": 1715
+    },
+    {
+      "request_id": "E11",
+      "status": "exact",
+      "offer_id": "P042",
+      "packs": 4,
+      "quantity": 120,
+      "unit": "pcs",
+      "total_rub": 1200
+    },
+    {
+      "request_id": "E12",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "pcs",
+      "total_rub": null
+    },
+    {
+      "request_id": "E13",
+      "status": "exact",
+      "offer_id": "P045",
+      "packs": 5,
+      "quantity": 100,
+      "unit": "pcs",
+      "total_rub": 600
+    },
+    {
+      "request_id": "E14",
+      "status": "exact",
+      "offer_id": "P051",
+      "packs": 12,
+      "quantity": 12,
+      "unit": "kg",
+      "total_rub": 2100
+    },
+    {
+      "request_id": "E15",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E16",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E17",
+      "status": "exact",
+      "offer_id": "P053",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 6900
+    },
+    {
+      "request_id": "E18",
+      "status": "exact",
+      "offer_id": "P062",
+      "packs": 4,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 7200
+    },
+    {
+      "request_id": "E19",
+      "status": "analog",
+      "offer_id": "P063",
+      "packs": 8,
+      "quantity": 40,
+      "unit": "kg",
+      "total_rub": 12000
+    },
+    {
+      "request_id": "E20",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E21",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E22",
+      "status": "exact",
+      "offer_id": "P073",
+      "packs": 5,
+      "quantity": 2.5,
+      "unit": "l",
+      "total_rub": 1200
+    },
+    {
+      "request_id": "E23",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "E24",
+      "status": "exact",
+      "offer_id": "P075",
+      "packs": 20,
+      "quantity": 20,
+      "unit": "l",
+      "total_rub": 5000
+    },
+    {
+      "request_id": "E25",
+      "status": "exact",
+      "offer_id": "P083",
+      "packs": 30,
+      "quantity": 3.75,
+      "unit": "kg",
+      "total_rub": 3600
+    },
+    {
+      "request_id": "E26",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "E27",
+      "status": "exact",
+      "offer_id": "P084",
+      "packs": 15,
+      "quantity": 15,
+      "unit": "kg",
+      "total_rub": 8700
+    },
+    {
+      "request_id": "E28",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "E29",
+      "status": "exact",
+      "offer_id": "P095",
+      "packs": 20,
+      "quantity": 20,
+      "unit": "l",
+      "total_rub": 15000
+    },
+    {
+      "request_id": "E30",
+      "status": "exact",
+      "offer_id": "P105",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 4600
+    },
+    {
+      "request_id": "N001",
+      "status": "exact",
+      "offer_id": "P012",
+      "packs": 3,
+      "quantity": 18,
+      "unit": "l",
+      "total_rub": 1584
+    },
+    {
+      "request_id": "N002",
+      "status": "exact",
+      "offer_id": "P012",
+      "packs": 5,
+      "quantity": 30,
+      "unit": "l",
+      "total_rub": 2640
+    },
+    {
+      "request_id": "N003",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N004",
+      "status": "exact",
+      "offer_id": "P013",
+      "packs": 40,
+      "quantity": 40,
+      "unit": "l",
+      "total_rub": 3640
+    },
+    {
+      "request_id": "N005",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N006",
+      "status": "exact",
+      "offer_id": "P014",
+      "packs": 2,
+      "quantity": 2,
+      "unit": "l",
+      "total_rub": 164
+    },
+    {
+      "request_id": "N007",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N008",
+      "status": "analog",
+      "offer_id": "P013",
+      "packs": 35,
+      "quantity": 35,
+      "unit": "l",
+      "total_rub": 3185
+    },
+    {
+      "request_id": "N009",
+      "status": "exact",
+      "offer_id": "P012",
+      "packs": 5,
+      "quantity": 30,
+      "unit": "l",
+      "total_rub": 2640
+    },
+    {
+      "request_id": "N010",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N011",
+      "status": "exact",
+      "offer_id": "P022",
+      "packs": 8,
+      "quantity": 8,
+      "unit": "kg",
+      "total_rub": 7360
+    },
+    {
+      "request_id": "N012",
+      "status": "exact",
+      "offer_id": "P022",
+      "packs": 8,
+      "quantity": 8,
+      "unit": "kg",
+      "total_rub": 7360
+    },
+    {
+      "request_id": "N013",
+      "status": "exact",
+      "offer_id": "P022",
+      "packs": 12,
+      "quantity": 12,
+      "unit": "kg",
+      "total_rub": 11040
+    },
+    {
+      "request_id": "N014",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N015",
+      "status": "exact",
+      "offer_id": "P024",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "kg",
+      "total_rub": 710
+    },
+    {
+      "request_id": "N016",
+      "status": "exact",
+      "offer_id": "P024",
+      "packs": 20,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 14200
+    },
+    {
+      "request_id": "N017",
+      "status": "exact",
+      "offer_id": "P025",
+      "packs": 20,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 8000
+    },
+    {
+      "request_id": "N018",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N019",
+      "status": "exact",
+      "offer_id": "P022",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "kg",
+      "total_rub": 920
+    },
+    {
+      "request_id": "N020",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N021",
+      "status": "exact",
+      "offer_id": "P033",
+      "packs": 3,
+      "quantity": 75,
+      "unit": "kg",
+      "total_rub": 4050
+    },
+    {
+      "request_id": "N022",
+      "status": "exact",
+      "offer_id": "P033",
+      "packs": 4,
+      "quantity": 100,
+      "unit": "kg",
+      "total_rub": 5400
+    },
+    {
+      "request_id": "N023",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N024",
+      "status": "exact",
+      "offer_id": "P034",
+      "packs": 20,
+      "quantity": 100,
+      "unit": "kg",
+      "total_rub": 4900
+    },
+    {
+      "request_id": "N025",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N026",
+      "status": "exact",
+      "offer_id": "P035",
+      "packs": 15,
+      "quantity": 75,
+      "unit": "kg",
+      "total_rub": 4350
+    },
+    {
+      "request_id": "N027",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N028",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N029",
+      "status": "exact",
+      "offer_id": "P031",
+      "packs": 1,
+      "quantity": 2,
+      "unit": "kg",
+      "total_rub": 134
+    },
+    {
+      "request_id": "N030",
+      "status": "exact",
+      "offer_id": "P031",
+      "packs": 13,
+      "quantity": 26,
+      "unit": "kg",
+      "total_rub": 1742
+    },
+    {
+      "request_id": "N031",
+      "status": "exact",
+      "offer_id": "P042",
+      "packs": 10,
+      "quantity": 300,
+      "unit": "pcs",
+      "total_rub": 3000
+    },
+    {
+      "request_id": "N032",
+      "status": "exact",
+      "offer_id": "P043",
+      "packs": 4,
+      "quantity": 360,
+      "unit": "pcs",
+      "total_rub": 3360
+    },
+    {
+      "request_id": "N033",
+      "status": "exact",
+      "offer_id": "P041",
+      "packs": 40,
+      "quantity": 400,
+      "unit": "pcs",
+      "total_rub": 4400
+    },
+    {
+      "request_id": "N034",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "pcs",
+      "total_rub": null
+    },
+    {
+      "request_id": "N035",
+      "status": "exact",
+      "offer_id": "P044",
+      "packs": 2,
+      "quantity": 20,
+      "unit": "pcs",
+      "total_rub": 260
+    },
+    {
+      "request_id": "N036",
+      "status": "exact",
+      "offer_id": "P045",
+      "packs": 30,
+      "quantity": 600,
+      "unit": "pcs",
+      "total_rub": 3600
+    },
+    {
+      "request_id": "N037",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "pcs",
+      "total_rub": null
+    },
+    {
+      "request_id": "N038",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "pcs",
+      "total_rub": null
+    },
+    {
+      "request_id": "N039",
+      "status": "exact",
+      "offer_id": "P041",
+      "packs": 1,
+      "quantity": 10,
+      "unit": "pcs",
+      "total_rub": 110
+    },
+    {
+      "request_id": "N040",
+      "status": "exact",
+      "offer_id": "P041",
+      "packs": 10,
+      "quantity": 100,
+      "unit": "pcs",
+      "total_rub": 1100
+    },
+    {
+      "request_id": "N041",
+      "status": "exact",
+      "offer_id": "P052",
+      "packs": 4,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 3160
+    },
+    {
+      "request_id": "N042",
+      "status": "exact",
+      "offer_id": "P052",
+      "packs": 6,
+      "quantity": 30,
+      "unit": "kg",
+      "total_rub": 4740
+    },
+    {
+      "request_id": "N043",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N044",
+      "status": "analog",
+      "offer_id": "P053",
+      "packs": 7,
+      "quantity": 35,
+      "unit": "kg",
+      "total_rub": 4830
+    },
+    {
+      "request_id": "N045",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N046",
+      "status": "exact",
+      "offer_id": "P054",
+      "packs": 40,
+      "quantity": 10.0,
+      "unit": "kg",
+      "total_rub": 3960
+    },
+    {
+      "request_id": "N047",
+      "status": "exact",
+      "offer_id": "P054",
+      "packs": 2,
+      "quantity": 0.5,
+      "unit": "kg",
+      "total_rub": 198
+    },
+    {
+      "request_id": "N048",
+      "status": "exact",
+      "offer_id": "P055",
+      "packs": 15,
+      "quantity": 37.5,
+      "unit": "kg",
+      "total_rub": 4650
+    },
+    {
+      "request_id": "N049",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N050",
+      "status": "exact",
+      "offer_id": "P051",
+      "packs": 6,
+      "quantity": 6,
+      "unit": "kg",
+      "total_rub": 1050
+    },
+    {
+      "request_id": "N051",
+      "status": "exact",
+      "offer_id": "P062",
+      "packs": 4,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 7200
+    },
+    {
+      "request_id": "N052",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N053",
+      "status": "exact",
+      "offer_id": "P063",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 15000
+    },
+    {
+      "request_id": "N054",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N055",
+      "status": "exact",
+      "offer_id": "P064",
+      "packs": 12,
+      "quantity": 24,
+      "unit": "kg",
+      "total_rub": 7440
+    },
+    {
+      "request_id": "N056",
+      "status": "analog",
+      "offer_id": "P064",
+      "packs": 11,
+      "quantity": 22,
+      "unit": "kg",
+      "total_rub": 6820
+    },
+    {
+      "request_id": "N057",
+      "status": "exact",
+      "offer_id": "P065",
+      "packs": 10,
+      "quantity": 20,
+      "unit": "kg",
+      "total_rub": 9800
+    },
+    {
+      "request_id": "N058",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N059",
+      "status": "exact",
+      "offer_id": "P061",
+      "packs": 1,
+      "quantity": 2,
+      "unit": "kg",
+      "total_rub": 760
+    },
+    {
+      "request_id": "N060",
+      "status": "exact",
+      "offer_id": "P062",
+      "packs": 2,
+      "quantity": 10,
+      "unit": "kg",
+      "total_rub": 3600
+    },
+    {
+      "request_id": "N061",
+      "status": "exact",
+      "offer_id": "P072",
+      "packs": 3,
+      "quantity": 18,
+      "unit": "l",
+      "total_rub": 7380
+    },
+    {
+      "request_id": "N062",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N063",
+      "status": "exact",
+      "offer_id": "P073",
+      "packs": 3,
+      "quantity": 1.5,
+      "unit": "l",
+      "total_rub": 720
+    },
+    {
+      "request_id": "N064",
+      "status": "exact",
+      "offer_id": "P074",
+      "packs": 30,
+      "quantity": 30,
+      "unit": "l",
+      "total_rub": 8700
+    },
+    {
+      "request_id": "N065",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N066",
+      "status": "analog",
+      "offer_id": "P075",
+      "packs": 19,
+      "quantity": 19,
+      "unit": "l",
+      "total_rub": 4750
+    },
+    {
+      "request_id": "N067",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N068",
+      "status": "exact",
+      "offer_id": "P072",
+      "packs": 1,
+      "quantity": 6,
+      "unit": "l",
+      "total_rub": 2460
+    },
+    {
+      "request_id": "N069",
+      "status": "exact",
+      "offer_id": "P074",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "l",
+      "total_rub": 290
+    },
+    {
+      "request_id": "N070",
+      "status": "exact",
+      "offer_id": "P075",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "l",
+      "total_rub": 250
+    },
+    {
+      "request_id": "N071",
+      "status": "exact",
+      "offer_id": "P082",
+      "packs": 6,
+      "quantity": 12,
+      "unit": "kg",
+      "total_rub": 7680
+    },
+    {
+      "request_id": "N072",
+      "status": "exact",
+      "offer_id": "P082",
+      "packs": 8,
+      "quantity": 16,
+      "unit": "kg",
+      "total_rub": 10240
+    },
+    {
+      "request_id": "N073",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N074",
+      "status": "exact",
+      "offer_id": "P083",
+      "packs": 30,
+      "quantity": 3.75,
+      "unit": "kg",
+      "total_rub": 3600
+    },
+    {
+      "request_id": "N075",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N076",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N077",
+      "status": "exact",
+      "offer_id": "P085",
+      "packs": 15,
+      "quantity": 30,
+      "unit": "kg",
+      "total_rub": 12000
+    },
+    {
+      "request_id": "N078",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N079",
+      "status": "analog",
+      "offer_id": "P085",
+      "packs": 9,
+      "quantity": 18,
+      "unit": "kg",
+      "total_rub": 7200
+    },
+    {
+      "request_id": "N080",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N081",
+      "status": "exact",
+      "offer_id": "P093",
+      "packs": 3,
+      "quantity": 45,
+      "unit": "l",
+      "total_rub": 4950
+    },
+    {
+      "request_id": "N082",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N083",
+      "status": "exact",
+      "offer_id": "P093",
+      "packs": 1,
+      "quantity": 15,
+      "unit": "l",
+      "total_rub": 1650
+    },
+    {
+      "request_id": "N084",
+      "status": "exact",
+      "offer_id": "P094",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "l",
+      "total_rub": 5300
+    },
+    {
+      "request_id": "N085",
+      "status": "exact",
+      "offer_id": "P094",
+      "packs": 1,
+      "quantity": 5,
+      "unit": "l",
+      "total_rub": 530
+    },
+    {
+      "request_id": "N086",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N087",
+      "status": "exact",
+      "offer_id": "P095",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "l",
+      "total_rub": 750
+    },
+    {
+      "request_id": "N088",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N089",
+      "status": "analog",
+      "offer_id": "P094",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "l",
+      "total_rub": 5300
+    },
+    {
+      "request_id": "N090",
+      "status": "exact",
+      "offer_id": "P092",
+      "packs": 8,
+      "quantity": 40,
+      "unit": "l",
+      "total_rub": 4640
+    },
+    {
+      "request_id": "N091",
+      "status": "exact",
+      "offer_id": "P103",
+      "packs": 2,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 4700
+    },
+    {
+      "request_id": "N092",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N093",
+      "status": "exact",
+      "offer_id": "P103",
+      "packs": 1,
+      "quantity": 25,
+      "unit": "kg",
+      "total_rub": 2350
+    },
+    {
+      "request_id": "N094",
+      "status": "exact",
+      "offer_id": "P104",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 4700
+    },
+    {
+      "request_id": "N095",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N096",
+      "status": "exact",
+      "offer_id": "P105",
+      "packs": 10,
+      "quantity": 50,
+      "unit": "kg",
+      "total_rub": 4600
+    },
+    {
+      "request_id": "N097",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N098",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N099",
+      "status": "exact",
+      "offer_id": "P101",
+      "packs": 1,
+      "quantity": 1,
+      "unit": "kg",
+      "total_rub": 118
+    },
+    {
+      "request_id": "N100",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N101",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N102",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "kg",
+      "total_rub": null
+    },
+    {
+      "request_id": "N103",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N104",
+      "status": "analog",
+      "offer_id": "P063",
+      "packs": 5,
+      "quantity": 25,
+      "unit": "kg",
+      "total_rub": 7500
+    },
+    {
+      "request_id": "N105",
+      "status": "no_match",
+      "offer_id": null,
+      "packs": null,
+      "quantity": null,
+      "unit": "l",
+      "total_rub": null
+    },
+    {
+      "request_id": "N106",
+      "status": "exact",
+      "offer_id": "P012",
+      "packs": 5,
+      "quantity": 30,
+      "unit": "l",
+      "total_rub": 2640
+    }
+  ]
+}

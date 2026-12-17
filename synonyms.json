@@ -1,0 +1,290 @@
+{
+  "global_rules": {
+    "decimal_separators": [",", "."],
+    "yo_to_ye": true,
+    "unit_aliases": {
+      "kg": ["кг", "кг.", "кило", "килограмм", "килограмма", "килограммов", "кэгэ"],
+      "g_to_kg": ["г", "г.", "гр", "гр.", "грамм", "грамма", "граммов"],
+      "l": ["л", "л.", "литр", "литра", "литров"],
+      "ml_to_l": ["мл", "мл.", "миллилитр", "миллилитра", "миллилитров"],
+      "pcs": ["шт", "шт.", "штук", "штуки", "штука"]
+    },
+    "phrase_quantities": {
+      "полкило": {"quantity": 0.5, "unit": "kg"},
+      "пол-кило": {"quantity": 0.5, "unit": "kg"},
+      "пол кило": {"quantity": 0.5, "unit": "kg"},
+      "полтора кило": {"quantity": 1.5, "unit": "kg"},
+      "полтора кг": {"quantity": 1.5, "unit": "kg"},
+      "полтора килограмма": {"quantity": 1.5, "unit": "kg"},
+      "пол-литра": {"quantity": 0.5, "unit": "l"},
+      "поллитра": {"quantity": 0.5, "unit": "l"},
+      "пол литра": {"quantity": 0.5, "unit": "l"},
+      "полтора литра": {"quantity": 1.5, "unit": "l"},
+      "полтора л": {"quantity": 1.5, "unit": "l"},
+      "десяток": {"quantity": 10.0, "unit": "pcs"}
+    },
+    "stop_words": [
+      "нужно", "нужен", "нужна", "нужны", "надо", "требуется", "требуются",
+      "дай", "дайте", "возьмем", "возьмём", "заказать", "закажи", "купить",
+      "плз", "пожалуйста", "ровно", "срочно", "на", "завтра", "сегодня",
+      "в", "для", "по", "от", "до", "и", "еще", "ещё"
+    ],
+    "substitution_triggers": [
+      "можно",
+      "допускается",
+      "допустимо",
+      "допускаю",
+      "если нет",
+      "если не хватит",
+      "если закончится",
+      "на крайний случай",
+      "замена",
+      "заменить",
+      "аналог",
+      "вместо",
+      "или",
+      "либо"
+    ],
+    "negation_triggers": [
+      "не",
+      "без",
+      "кроме",
+      "только",
+      "строго",
+      "исключительно",
+      "никаких",
+      "никакого"
+    ]
+  },
+  "categories": {
+    "Молоко": {
+      "canonical_product": "молоко",
+      "product_aliases": {
+        "cow_milk": ["молоко", "молока", "молоку", "коровье молоко", "молоко коровье", "коровье", "коровьего", "мол."],
+        "oat_drink": ["напиток овсяный", "овсяный напиток", "овсяное молоко", "овсяного молока", "овсяный"]
+      },
+      "attributes": {
+        "processing": {
+          "pasteurized": ["паст.", "паст", "пастериз.", "пастериз", "пастеризованное", "пастеризованного"],
+          "ultra_pasteurized": ["ультрапаст.", "ультрапаст", "ультрапастеризованное", "ультрапастеризованного", "увт", "uht"]
+        },
+        "fat_pct": {
+          "3.2": ["3.2%", "3,2%", "3.2", "3,2", "3,2 %", "3.2 %"],
+          "2.5": ["2.5%", "2,5%", "2.5", "2,5", "2,5 %", "2.5 %"]
+        }
+      },
+      "offers": {
+        "P011": {"product": "cow_milk", "processing": "pasteurized", "fat_pct": "3.2"},
+        "P012": {"product": "cow_milk", "processing": "pasteurized", "fat_pct": "3.2"},
+        "P013": {"product": "cow_milk", "processing": "ultra_pasteurized", "fat_pct": "3.2"},
+        "P014": {"product": "cow_milk", "processing": "pasteurized", "fat_pct": "2.5"},
+        "P015": {"product": "oat_drink", "processing": null, "fat_pct": null}
+      }
+    },
+    "Масло сливочное": {
+      "canonical_product": "масло_сливочное",
+      "product_aliases": {
+        "butter": ["масло сливочное", "сливочное масло", "масла сливочного", "сливочного масла", "масло слив.", "масло слив", "масла слив.", "масла слив"],
+        "spread": ["спред", "спреда", "спред растительно-сливочный", "растительно-сливочный спред", "растительно-сливочный"]
+      },
+      "attributes": {
+        "fat_pct": {
+          "82.5": ["82.5%", "82,5%", "82.5", "82,5", "82,5 %", "82.5 %"],
+          "72.5": ["72.5%", "72,5%", "72.5", "72,5", "72,5 %", "72.5 %"]
+        }
+      },
+      "offers": {
+        "P021": {"product": "butter", "fat_pct": "82.5"},
+        "P022": {"product": "butter", "fat_pct": "82.5"},
+        "P023": {"product": "butter", "fat_pct": "82.5"},
+        "P024": {"product": "butter", "fat_pct": "72.5"},
+        "P025": {"product": "spread", "fat_pct": null}
+      }
+    },
+    "Мука": {
+      "canonical_product": "мука",
+      "product_aliases": {
+        "flour": ["мука", "муки", "муку"]
+      },
+      "attributes": {
+        "grain": {
+          "wheat": ["пшеничная", "пшеничной", "пшеничную", "пшен.", "пшен"],
+          "rye": ["ржаная", "ржаной", "ржаную"]
+        },
+        "grade": {
+          "top": ["в/с", "высший сорт", "высшего сорта", "высш. сорт", "высш сорт"],
+          "first": ["1 сорт", "первый сорт", "первого сорта", "1-й сорт", "1-го сорта", "1сорт"]
+        }
+      },
+      "offers": {
+        "P031": {"product": "flour", "grain": "wheat", "grade": "top"},
+        "P032": {"product": "flour", "grain": "wheat", "grade": "top"},
+        "P033": {"product": "flour", "grain": "wheat", "grade": "top"},
+        "P034": {"product": "flour", "grain": "wheat", "grade": "first"},
+        "P035": {"product": "flour", "grain": "rye", "grade": null}
+      }
+    },
+    "Яйца": {
+      "canonical_product": "яйца",
+      "product_aliases": {
+        "eggs": ["яйца", "яйцо", "яиц"]
+      },
+      "attributes": {
+        "species": {
+          "chicken": ["куриное", "куриные", "куриных", "кур.", "кур"],
+          "quail": ["перепелиные", "перепелиных", "перепелиное"]
+        },
+        "egg_category": {
+          "C1": ["с1", "c1", "с 1", "c 1"],
+          "C0": ["с0", "c0", "с 0", "c 0"]
+        }
+      },
+      "offers": {
+        "P041": {"product": "eggs", "species": "chicken", "egg_category": "C1"},
+        "P042": {"product": "eggs", "species": "chicken", "egg_category": "C1"},
+        "P043": {"product": "eggs", "species": "chicken", "egg_category": "C1"},
+        "P044": {"product": "eggs", "species": "chicken", "egg_category": "C0"},
+        "P045": {"product": "eggs", "species": "quail", "egg_category": null}
+      }
+    },
+    "Томаты": {
+      "canonical_product": "томаты",
+      "product_aliases": {
+        "tomatoes": ["томаты", "томат", "томатов", "помидоры", "помидор", "помидоров"]
+      },
+      "attributes": {
+        "state": {
+          "fresh": ["свежие", "свежий", "свежих", "свеж.", "свеж"],
+          "canned": ["консервированные", "консервированных", "конс.", "конс", "консерв.", "консерв"]
+        },
+        "variety": {
+          "plum": ["сливка", "сливовидные", "сливовидных", "сливовидный"],
+          "round": ["круглые", "круглых", "круглый"],
+          "cherry": ["черри"]
+        },
+        "cut": {
+          "sliced": ["резаные", "резаных", "резанные", "резанных"]
+        }
+      },
+      "offers": {
+        "P051": {"product": "tomatoes", "state": "fresh", "variety": "plum", "cut": null},
+        "P052": {"product": "tomatoes", "state": "fresh", "variety": "plum", "cut": null},
+        "P053": {"product": "tomatoes", "state": "fresh", "variety": "round", "cut": null},
+        "P054": {"product": "tomatoes", "state": "fresh", "variety": "cherry", "cut": null},
+        "P055": {"product": "tomatoes", "state": "canned", "variety": null, "cut": "sliced"}
+      }
+    },
+    "Курица": {
+      "canonical_product": "мясо_птицы",
+      "product_aliases": {
+        "poultry_fillet": ["филе грудки", "грудка", "грудки", "филе бедра", "бедро", "бедра", "филе индейки", "индейка", "индейки", "филе"]
+      },
+      "attributes": {
+        "species": {
+          "chicken": ["куриное", "куриная", "куриной", "куриного", "курицы", "курица", "кур.", "кур"],
+          "turkey": ["индейки", "индейка"]
+        },
+        "cut": {
+          "breast_fillet": ["филе грудки", "филе куриной грудки", "грудка куриная филе", "грудка", "грудки"],
+          "thigh_fillet": ["филе бедра", "бедро куриное", "бедро", "бедра"],
+          "turkey_fillet": ["филе индейки", "индейка", "индейки"]
+        },
+        "storage": {
+          "chilled": ["охлажденное", "охлажденная", "охлажденной", "охлажденного", "охлажденный", "охл.", "охл", "охлажд.", "охлажд"],
+          "frozen": ["заморож.", "заморож", "заморозка", "заморозку", "замороженное", "замороженная", "замороженной", "замороженного", "замороженный"]
+        }
+      },
+      "offers": {
+        "P061": {"product": "poultry_fillet", "species": "chicken", "cut": "breast_fillet", "storage": "chilled"},
+        "P062": {"product": "poultry_fillet", "species": "chicken", "cut": "breast_fillet", "storage": "chilled"},
+        "P063": {"product": "poultry_fillet", "species": "chicken", "cut": "breast_fillet", "storage": "frozen"},
+        "P064": {"product": "poultry_fillet", "species": "chicken", "cut": "thigh_fillet", "storage": "chilled"},
+        "P065": {"product": "poultry_fillet", "species": "turkey", "cut": "turkey_fillet", "storage": "chilled"}
+      }
+    },
+    "Сливки": {
+      "canonical_product": "сливки",
+      "product_aliases": {
+        "cream": ["сливки", "сливок", "сливкам"]
+      },
+      "attributes": {
+        "origin": {
+          "dairy": ["молочные", "молочных", "питьевые", "питьевых", "натуральные", "натуральных"],
+          "plant": ["растительные", "растительных", "растит.", "растит"]
+        },
+        "fat_pct": {
+          "33": ["33%", "33 %"],
+          "20": ["20%", "20 %"]
+        }
+      },
+      "offers": {
+        "P071": {"product": "cream", "origin": "dairy", "fat_pct": "33"},
+        "P072": {"product": "cream", "origin": "dairy", "fat_pct": "33"},
+        "P073": {"product": "cream", "origin": "dairy", "fat_pct": "33"},
+        "P074": {"product": "cream", "origin": "dairy", "fat_pct": "20"},
+        "P075": {"product": "cream", "origin": "plant", "fat_pct": null}
+      }
+    },
+    "Сыр": {
+      "canonical_product": "сыр",
+      "product_aliases": {
+        "mozzarella": ["моцарелла", "моцареллы", "моцареллу", "сыр моцарелла"],
+        "suluguni": ["сулугуни", "сыр сулугуни", "сулугуни сыра", "сыра сулугуни"],
+        "cheese_product": ["сырный продукт", "сырного продукта"]
+      },
+      "attributes": {
+        "purpose": {
+          "pizza": ["для пиццы", "пицца", "пицца блок", "блок"],
+          "brine": ["в рассоле", "рассоле"]
+        }
+      },
+      "offers": {
+        "P081": {"product": "mozzarella", "purpose": "pizza"},
+        "P082": {"product": "mozzarella", "purpose": "pizza"},
+        "P083": {"product": "mozzarella", "purpose": "brine"},
+        "P084": {"product": "suluguni", "purpose": null},
+        "P085": {"product": "cheese_product", "purpose": "pizza"}
+      }
+    },
+    "Масло растительное": {
+      "canonical_product": "масло_растительное",
+      "product_aliases": {
+        "sunflower_oil": ["масло подсолнечное", "подсолнечное масло", "подсолнечного масла", "масла подсолнечного", "подсолн.", "подсолн"],
+        "olive_oil": ["масло оливковое", "оливковое масло", "оливкового масла", "масла оливкового", "оливк.", "оливк"]
+      },
+      "attributes": {
+        "refining": {
+          "refined": ["рафинированное", "рафинированного", "рафинированный", "раф.", "раф", "рафинир.", "рафинир"],
+          "unrefined": ["нерафинированное", "нерафинированного", "нераф.", "нераф"]
+        }
+      },
+      "offers": {
+        "P091": {"product": "sunflower_oil", "refining": "refined"},
+        "P092": {"product": "sunflower_oil", "refining": "refined"},
+        "P093": {"product": "sunflower_oil", "refining": "refined"},
+        "P094": {"product": "sunflower_oil", "refining": "unrefined"},
+        "P095": {"product": "olive_oil", "refining": null}
+      }
+    },
+    "Рис": {
+      "canonical_product": "рис",
+      "product_aliases": {
+        "rice": ["рис", "риса", "рису"]
+      },
+      "attributes": {
+        "rice_variety": {
+          "round": ["круглозерный", "круглозёрный", "круглозерного", "круглозёрного", "круглозерн.", "круглозерн"],
+          "long": ["длиннозерный", "длиннозёрный", "длиннозерного", "длиннозёрного", "длиннозерн.", "длиннозерн"],
+          "parboiled": ["пропаренный", "пропаренного", "пропарен.", "пропарен"]
+        }
+      },
+      "offers": {
+        "P101": {"product": "rice", "rice_variety": "round"},
+        "P102": {"product": "rice", "rice_variety": "round"},
+        "P103": {"product": "rice", "rice_variety": "round"},
+        "P104": {"product": "rice", "rice_variety": "long"},
+        "P105": {"product": "rice", "rice_variety": "parboiled"}
+      }
+    }
+  }
+}

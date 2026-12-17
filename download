@@ -1,0 +1,5 @@
+# OpenRouter API key
+OPENROUTER_API_KEY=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
+
+# Alternatives: deepseek/deepseek-chat, google/gemini-2.5-flash
+OPENROUTER_MODEL=qwen/qwen4-35b-a3b

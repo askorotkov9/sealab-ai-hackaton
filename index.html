@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>АвтоСнаб — ИИ-закупщик для ресторанов</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1260px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .status-pill {
+      font-size: 12px; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .status-pill b { color: var(--text); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+    }
+    .tab.active { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    textarea, input[type="text"] {
+      width: 100%; background: #ffffff; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-size: 15px; font-family: inherit;
+    }
+    textarea:focus, input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+    .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+    button.primary {
+      background: var(--accent); color: #ffffff; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    button.primary:hover { background: #0369a1; }
+    button.primary:disabled { opacity: 0.5; cursor: wait; }
+    button.ghost {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    button.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .badge.exact { background: #dcfce7; color: var(--green); }
+    .badge.analog { background: #fef3c7; color: var(--amber); }
+    .badge.no_match { background: #fee2e2; color: var(--red); }
+    .badge.route { background: #e0f2fe; color: #0369a1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+    .kv { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kv .v { font-size: 16px; font-weight: 600; margin-top: 2px; }
+    .explanation {
+      background: #f0f9ff; border-left: 3px solid var(--accent);
+      padding: 12px 14px; border-radius: 6px; font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--bg); }
+    pre {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow: auto; max-height: 300px; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>АвтоСнаб — ИИ-закупщик</h1>
+      <div class="subtitle">Гибридный NLU (Fast-Path + OpenRouter LLM) и детерминированный расчёт закупки</div>
+    </div>
+    <div class="status-pill" id="healthPill">Проверка статуса...</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('single', this)">1. Подбор товара</button>
+    <button class="tab" onclick="switchTab('basket', this)">2. Общая корзина с доставкой</button>
+    <button class="tab" onclick="switchTab('batch', this)">3. Пакетная проверка JSON</button>
+  </div>
+
+  <!-- TAB 1: SINGLE -->
+  <div id="tab-single" class="panel active">
+    <div class="card">
+      <input type="text" id="singleInput" placeholder="Например: Нужно 750 г сливочного масла 82,5%" />
+      <div class="row">
+        <button class="primary" id="singleBtn" onclick="runSingle()">Подобрать предложение</button>
+        <button class="ghost" onclick="setSingle('Нужно 750 г сливочного масла 82,5%')">Масло 750 г</button>
+        <button class="ghost" onclick="setSingle('Филе куриной грудки охлажденное 25 кг, можно замороженное')">Курица (аналог)</button>
+        <button class="ghost" onclick="setSingle('Молоко коровье безлактозное 3,2% 2 л')">Безлактозное (no_match)</button>
+        <button class="ghost" onclick="setSingle('Филе грудки куриное охлажденное 50 кг')">Нехватка остатка</button>
+      </div>
+    </div>
+    <div id="singleOut"></div>
+  </div>
+
+  <!-- TAB 2: BASKET -->
+  <div id="tab-basket" class="panel">
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+        Тарифы (мин. заказ / доставка): S1: 600/200 ₽ · S2: 600/350 ₽ · S3: 1000/0 ₽ · S4: 1000/300 ₽ · S5: 0/0 ₽
+      </div>
+      <textarea id="basketInput" rows="3" placeholder="Введите список позиций через 'и' или с новой строки..."></textarea>
+      <div class="row">
+        <button class="primary" id="basketBtn" onclick="runBasket()">Оптимизировать корзину</button>
+        <button class="ghost" onclick="document.getElementById('basketInput').value='12 л пастеризованного молока 3,2% и 45 куриных яиц С1'">Контрольный пример (S3 = 1980 ₽)</button>
+      </div>
+    </div>
+    <div id="basketOut"></div>
+  </div>
+
+  <!-- TAB 3: BATCH -->
+  <div id="tab-batch" class="panel">
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+        Вставьте JSON-массив запросов формата <code>[{"request_id":"D001","text":"..."}]</code> или выберите файл:
+      </div>
+      <input type="file" id="batchFile" accept=".json" style="margin-bottom:10px;" onchange="loadBatchFile(event)" />
+      <textarea id="batchInput" rows="6" placeholder='[{"request_id":"D002","text":"12 л молока 3.2 пастеризованного"}]'></textarea>
+      <div class="row">
+        <button class="primary" id="batchBtn" onclick="runBatch()">Обработать пакет</button>
+        <button class="ghost" id="downloadBtn" style="display:none;" onclick="downloadSubmission()">Скачать submission.json</button>
+      </div>
+    </div>
+    <div id="batchOut"></div>
+  </div>
+</div>
+
+<script>
+const STATUS_LABELS = { exact: 'Точное совпадение', analog: 'Разрешённый аналог', no_match: 'Нет подходящего предложения' };
+const NLU_LABELS = {
+  fast_path: 'Локальный словарь (без ИИ)',
+  llm: 'LLM',
+  offline_fallback: 'Резервный режим (без LLM)'
+};
+const NLU_SHORT = {
+  fast_path: 'Словарь (без ИИ)',
+  llm: 'LLM',
+  offline_fallback: 'Без LLM'
+};
+const UNIT_LABELS = { kg: 'кг', l: 'л', pcs: 'шт' };
+let lastSubmission = null;
+let API_BASE = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+  ? ''
+  : '/__space/backend';
+
+async function init() {
+  if (window.location.protocol === 'file:') {
+    document.getElementById('healthPill').innerHTML =
+      `<span style="color:var(--red);">Открыт локальный файл! Запустите <b>python app.py</b> и откройте http://127.0.0.1:8000</span>`;
+    return;
+  }
+  try {
+    let r = await fetch(API_BASE + '/api/health');
+    if (!r.ok && API_BASE !== '') {
+      // Fallback if hosted behind a reverse proxy without /__space/backend prefix
+      const r2 = await fetch('/api/health');
+      if (r2.ok) { API_BASE = ''; r = r2; }
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    if (d.catalog_size === undefined) throw new Error('Backend не подключён');
+    document.getElementById('healthPill').innerHTML =
+      `Товаров в базе: <b>${d.catalog_size}</b> · Модель: <b>${d.llm_configured ? d.llm_model : 'резервный режим (без ключа)'}</b>`;
+  } catch (e) {
+    document.getElementById('healthPill').innerHTML =
+      `<span style="color:var(--red);">Backend не подключён (запустите python app.py${API_BASE ? ' и Space Agent' : ''})</span>`;
+  }
+}
+init();
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function setSingle(txt) {
+  document.getElementById('singleInput').value = txt;
+  runSingle();
+}
+
+function fmtQty(v, u) {
+  if (v === null || v === undefined) return '—';
+  return `${v} ${UNIT_LABELS[u] || u || ''}`.trim();
+}
+
+function formatApiError(d, status) {
+  if (!d) return `HTTP ${status}`;
+  if (typeof d.error === 'string') return d.error;
+  if (d.error && typeof d.error === 'object') return d.error.message || JSON.stringify(d.error);
+  if (typeof d.message === 'string') return d.message;
+  return JSON.stringify(d) || `HTTP ${status}`;
+}
+
+function showError(targetId, msg) {
+  document.getElementById(targetId).innerHTML =
+    `<div class="card"><span class="badge no_match">Ошибка</span><div class="explanation" style="margin-top:10px;">${msg}</div></div>`;
+}
+
+async function runSingle() {
+  const text = document.getElementById('singleInput').value.trim();
+  if (!text) {
+    showError('singleOut', 'Введите текст заявки или выберите один из примеров выше.');
+    return;
+  }
+  if (window.location.protocol === 'file:') {
+    showError('singleOut', 'Страница открыта как файл (file://). Запустите <code>python app.py</code> и откройте <b>http://127.0.0.1:8000</b>.');
+    return;
+  }
+  const btn = document.getElementById('singleBtn');
+  btn.disabled = true;
+  try {
+    const r = await fetch(API_BASE + '/api/query', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      showError('singleOut', formatApiError(d, r.status));
+      return;
+    }
+    let altsHtml = '';
+    if (d.alternatives && d.alternatives.length > 1) {
+      altsHtml = `<div style="margin-top:16px;"><div style="font-size:13px;color:var(--muted);">Сравнение допустимых вариантов (до 3):</div>
+        <table><thead><tr><th>ID</th><th>Поставщик</th><th>Товар</th><th>Упаковки</th><th>Кол-во</th><th>Излишек</th><th>Итого</th></tr></thead><tbody>` +
+        d.alternatives.map(a => `<tr><td><b>${a.offer_id}</b></td><td>${a.supplier_id}</td><td>${a.name}</td><td>${a.packs}</td><td>${fmtQty(a.quantity, a.unit)}</td><td>${fmtQty(a.surplus, a.unit)}</td><td><b>${a.total_rub} ₽</b></td></tr>`).join('') +
+        `</tbody></table></div>`;
+    }
+    document.getElementById('singleOut').innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <span class="badge ${d.status}">${STATUS_LABELS[d.status] || d.status}</span>
+            <span class="badge route">Разбор: ${NLU_LABELS[d.nlu_source] || d.nlu_source}</span>
+          </div>
+          <span style="font-size:12px;color:var(--muted);">${(d.router_reasons || []).join(' · ')}</span>
+        </div>
+        <div style="margin-top:10px;font-size:14px;color:var(--muted);">Потребность: <b style="color:var(--text);">${d.request_text}</b></div>
+        <div class="grid">
+          <div class="kv"><div class="k">Товар / ID</div><div class="v">${d.offer_id ? `${d.offer_id} · ${d.offer_name}` : '—'}</div></div>
+          <div class="kv"><div class="k">Поставщик</div><div class="v">${d.supplier_id || '—'}</div></div>
+          <div class="kv"><div class="k">Фасовка</div><div class="v">${d.pack_quantity ? fmtQty(d.pack_quantity, d.unit) : '—'}</div></div>
+          <div class="kv"><div class="k">Упаковки (остаток)</div><div class="v">${d.packs !== null ? `${d.packs} (ост. ${d.stock_packs})` : '—'}</div></div>
+          <div class="kv"><div class="k">Факт. количество</div><div class="v">${fmtQty(d.quantity, d.unit)}</div></div>
+          <div class="kv"><div class="k">Излишек</div><div class="v">${fmtQty(d.surplus, d.unit)}</div></div>
+          <div class="kv"><div class="k">Итоговая стоимость</div><div class="v">${d.total_rub !== null ? d.total_rub + ' ₽' : '—'}</div></div>
+        </div>
+        <div class="explanation">${d.explanation}</div>
+        ${altsHtml}
+      </div>`;
+  } catch (e) {
+    showError('singleOut', `Не удалось связаться с сервером: ${e.message}. Убедитесь, что запущен <code>python app.py</code>.`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function formatBasketNlu(nluSources) {
+  if (!nluSources) return '';
+  const fp = nluSources.fast_path || 0;
+  const llm = nluSources.llm || 0;
+  const fb = nluSources.offline_fallback || 0;
+  const total = fp + llm + fb;
+  if (!total) return '';
+  if (fp === total) return 'Локальный словарь (без ИИ)';
+  if (llm === total) return 'ИИ-модель (LLM)';
+  if (fb === total) return 'Резервный режим (без LLM)';
+  const parts = [];
+  if (fp) parts.push(`Словарь (${fp})`);
+  if (llm) parts.push(`ИИ-модель (${llm})`);
+  if (fb) parts.push(`Без LLM (${fb})`);
+  return parts.join(' + ');
+}
+
+async function runBasket() {
+  const text = document.getElementById('basketInput').value.trim();
+  if (!text) {
+    showError('basketOut', 'Введите список позиций в корзину или нажмите кнопку контрольного примера.');
+    return;
+  }
+  if (window.location.protocol === 'file:') {
+    showError('basketOut', 'Страница открыта как файл (file://). Запустите <code>python app.py</code> и откройте <b>http://127.0.0.1:8000</b>.');
+    return;
+  }
+  const btn = document.getElementById('basketBtn');
+  btn.disabled = true;
+  try {
+    const r = await fetch(API_BASE + '/api/basket', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      showError('basketOut', formatApiError(d, r.status));
+      return;
+    }
+    const nluBadge = formatBasketNlu(d.nlu_sources);
+    const nluHtml = nluBadge ? `<span class="badge route">Разбор: ${nluBadge}</span>` : '';
+    if (!d.feasible) {
+      document.getElementById('basketOut').innerHTML = `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="badge no_match">Корзина не собрана</span>${nluHtml}</div><div class="explanation" style="margin-top:12px;">${d.explanation}</div></div>`;
+      return;
+    }
+    const supHtml = d.suppliers.map(s => `
+      <div style="margin-top:14px;">
+        <b>Поставщик ${s.supplier_id}</b> — товары: ${s.goods_rub} ₽ (мин. ${s.min_order_rub} ₽), доставка: ${s.delivery_rub} ₽, итого: <b>${s.subtotal_rub} ₽</b>
+        <table><thead><tr><th>ID</th><th>Товар</th><th>Разбор</th><th>Упаковки</th><th>Кол-во</th><th>Сумма</th></tr></thead><tbody>
+          ${s.items.map(i => `<tr><td>${i.offer_id}</td><td>${i.name}</td><td><span style="font-size:11px;color:var(--muted);">${NLU_SHORT[i.nlu_source] || i.nlu_source || '—'}</span></td><td>${i.packs}</td><td>${fmtQty(i.quantity, i.unit)}</td><td>${i.total_rub} ₽</td></tr>`).join('')}
+        </tbody></table>
+      </div>`).join('');
+    document.getElementById('basketOut').innerHTML = `
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="badge exact">Оптимальная корзина найдена</span>
+          ${nluHtml}
+        </div>
+        <div class="grid">
+          <div class="kv"><div class="k">Товары</div><div class="v">${d.goods_total_rub} ₽</div></div>
+          <div class="kv"><div class="k">Доставка</div><div class="v">${d.delivery_total_rub} ₽</div></div>
+          <div class="kv"><div class="k">Общий итог</div><div class="v">${d.grand_total_rub} ₽</div></div>
+        </div>
+        <div class="explanation">${d.explanation}</div>
+        ${supHtml}
+      </div>`;
+  } catch (e) {
+    showError('basketOut', `Не удалось связаться с сервером: ${e.message}. Убедитесь, что запущен <code>python app.py</code>.`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function loadBatchFile(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { document.getElementById('batchInput').value = e.target.result; };
+  reader.readAsText(file, 'utf-8');
+}
+
+async function runBatch() {
+  const raw = document.getElementById('batchInput').value.trim();
+  if (!raw) return;
+  const btn = document.getElementById('batchBtn');
+  btn.disabled = true;
+  try {
+    const parsed = JSON.parse(raw);
+    const requests = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.requests) ? parsed.requests : null);
+    if (!requests) {
+      showError('batchOut', 'Ожидается JSON-массив запросов или объект с полем "requests".');
+      return;
+    }
+    const r = await fetch(API_BASE + '/api/batch', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requests })
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      showError('batchOut', formatApiError(d, r.status));
+      return;
+    }
+    lastSubmission = d.submission;
+    document.getElementById('downloadBtn').style.display = 'inline-block';
+    const rowsHtml = (d.details || []).map(item => `
+      <tr>
+        <td><b>${item.request_id}</b></td>
+        <td style="min-width:200px;">${item.request_text || ''}</td>
+        <td>
+          <span class="badge ${item.status}">${item.status}</span>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;">${NLU_SHORT[item.nlu_source] || item.nlu_source}</div>
+        </td>
+        <td style="min-width:190px;">${item.offer_id ? `<b>${item.offer_id}</b> · ${item.offer_name || ''} <span style="color:var(--muted);">(Поставщик ${item.supplier_id || ''})</span>` : '—'}</td>
+        <td>${item.packs !== null ? item.packs : '—'}</td>
+        <td style="white-space:nowrap;">${fmtQty(item.quantity, item.unit)}</td>
+        <td style="white-space:nowrap;">${item.surplus !== null && item.surplus !== undefined ? fmtQty(item.surplus, item.unit) : '—'}</td>
+        <td style="white-space:nowrap;"><b>${item.total_rub !== null ? item.total_rub + ' ₽' : '—'}</b></td>
+        <td style="font-size:12px;color:var(--muted);min-width:260px;">${item.explanation || ''}</td>
+      </tr>
+    `).join('');
+    const fpCount = (d.routing && d.routing.fast_path) || 0;
+    const llmCount = (d.routing && d.routing.llm) || 0;
+    const fbCount = (d.routing && d.routing.offline_fallback) || 0;
+    const routeSummary = `Словарь (без ИИ): <b>${fpCount}</b> · ИИ-модель (LLM): <b>${llmCount}</b>` + (fbCount ? ` · Без LLM: <b>${fbCount}</b>` : '');
+    document.getElementById('batchOut').innerHTML = `
+      <div class="card">
+        <div style="margin-bottom:12px;">Обработано: <b>${d.count}</b> · ${routeSummary}</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>ID запроса</th><th>Запрос</th><th>Статус</th><th>Предложение (поставщик)</th><th>Упаковок</th><th>Кол-во</th><th>Излишек</th><th>Итого</th><th>Объяснение</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer;color:var(--muted);font-size:13px;">Показать сырой submission.json</summary>
+          <pre style="margin-top:8px;">${JSON.stringify(d.submission, null, 2)}</pre>
+        </details>
+      </div>`;
+  } catch (e) {
+    document.getElementById('batchOut').innerHTML = `<div class="card"><span class="badge no_match">Ошибка: ${e.message}</span></div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function downloadSubmission() {
+  if (!lastSubmission) return;
+  const blob = new Blob([JSON.stringify(lastSubmission, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'submission.json';
+  a.click();
+}
+</script>
+</body>
+</html>
